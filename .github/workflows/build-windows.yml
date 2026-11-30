@@ -6,9 +6,11 @@ on:
     paths:
       - 'main.cjs'
       - 'preload.cjs'
-      - 'desktop-bridge.js'
-      - 'zoryakaı'
+      - 'renderer.js'
+      - 'index.html'
+      - 'app.css'
       - 'package.json'
+      - 'tests/**'
       - '.github/workflows/build-windows.yml'
   workflow_dispatch:
 

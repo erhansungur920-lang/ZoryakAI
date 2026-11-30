@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Zoryak AI</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><span>Z</span><i></i></div>
+      <div><strong>ZORYAK<span>AI</span></strong><small>PERSONAL INTELLIGENCE</small></div>
+      <span class="brand-status" title="Uygulama hazır"></span>
+    </div>
+
+    <button class="new-chat" id="newChat"><span>＋</span> Yeni sohbet</button>
+
+    <nav class="main-nav" aria-label="Ana menü">
+      <button class="nav-item active" data-view="chat"><span class="nav-icon">◉</span><span>Sohbet</span><kbd>⌘ 1</kbd></button>
+      <button class="nav-item" data-view="code"><span class="nav-icon">{ }</span><span>Kod laboratuvarı</span></button>
+      <button class="nav-item zarvis-nav" data-view="zarvis"><span class="nav-icon">◌</span><span>ZARVIS sesli sohbet</span><span class="live-dot"></span></button>
+    </nav>
+
+    <div class="sidebar-label">SON SOHBETLER</div>
+    <div class="history-list" id="historyList">
+      <div class="history-empty">Henüz sohbet yok.</div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="clock-card">
+        <div class="clock-top"><span>YEREL SAAT</span><span class="clock-live">● CANLI</span></div>
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-date" id="clockDate">Tarih yükleniyor</div>
+        <div class="clock-year" id="clockYear">----</div>
+      </div>
+      <div class="side-actions">
+        <button id="themeToggle" title="Temayı değiştir"><span class="nav-icon">◐</span><span>Görünüm</span></button>
+        <button id="settingsOpen" title="Ayarları aç"><span class="nav-icon">⚙</span><span>Ayarlar</span></button>
+      </div>
+      <div class="profile-row">
+        <div class="profile-avatar">Z</div>
+        <div class="profile-copy"><strong>Zoryak AI</strong><small>Yerel masaüstü</small></div>
+        <span class="profile-menu">•••</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="pageEyebrow">ZORYAK AI <span>·</span> AKILLI ASİSTAN</div>
+        <h1 id="pageTitle">Bugün ne yapmak istersin?</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="connection-pill" id="connectionPill"><span></span><b>Bağlantı kontrol ediliyor</b></div>
+        <button class="icon-button" id="topSettings" title="Ayarlar">⚙</button>
+      </div>
+    </header>
+
+    <section class="page-view active" id="chatView">
+      <div class="chat-scroll" id="chatScroll">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orbit"><div class="welcome-core">Z</div><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></div>
+          <div class="welcome-kicker">ZORYAK INTELLIGENCE ONLINE</div>
+          <h2>Merhaba. <span>Ben Zoryak.</span></h2>
+          <p>Fikirlerini gerçeğe dönüştürelim. Sor, üret, keşfet veya birlikte kodlayalım.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion" data-prompt="Bana yaratıcı bir bilim kurgu hikâyesi yaz."><span class="suggestion-icon violet">✧</span><span><b>Bir fikir geliştir</b><small>Yeni bir hikâye veya proje</small></span></button>
+            <button class="suggestion" data-prompt="JavaScript ile basit ama şık bir yapılacaklar uygulaması yaz."><span class="suggestion-icon cyan">{ }</span><span><b>Kod yazmaya başla</b><small>Bir uygulama birlikte oluşturalım</small></span></button>
+            <button class="suggestion" data-action="image"><span class="suggestion-icon pink">▧</span><span><b>Görsel üret</b><small>Aklındaki görüntüyü oluştur</small></span></button>
+            <button class="suggestion" data-view="zarvis"><span class="suggestion-icon gold">◉</span><span><b>ZARVIS ile konuş</b><small>Sesli asistanı başlat</small></span></button>
+          </div>
+        </div>
+        <div class="message-list" id="messageList"></div>
+        <div class="typing-row hidden" id="typingRow"><span></span><span></span><span></span><small>Zoryak düşünüyor</small></div>
+      </div>
+
+      <div class="composer-zone">
+        <div class="composer-tools">
+          <span class="mode-chip" id="modeChip">✦ Genel sohbet</span>
+          <span class="composer-hint">Enter gönderir · Shift + Enter yeni satır</span>
+        </div>
+        <div class="composer" id="composer">
+          <button class="plus-button" id="plusButton" title="Araçlar">＋</button>
+          <textarea id="messageInput" rows="1" placeholder="Zoryak'a bir şey sor..." aria-label="Mesaj yaz"></textarea>
+          <button class="composer-voice" id="composerVoice" title="ZARVIS sesli sohbet">◉</button>
+          <button class="send-button" id="sendButton" title="Gönder">↑</button>
+          <div class="plus-menu hidden" id="plusMenu">
+            <div class="plus-menu-title">NE YAPMAK İSTERSİN?</div>
+            <button data-action="image"><span class="menu-symbol pink">▧</span><span><b>Fotoğraf yap</b><small>Metinden görsel üret</small></span></button>
+            <button data-action="video"><span class="menu-symbol violet">▶</span><span><b>Video yap</b><small>Video üretim servisi bağlanınca</small></span><em>Yakında</em></button>
+            <button data-action="code"><span class="menu-symbol cyan">{ }</span><span><b>Kod yaz</b><small>Programlama moduna geç</small></span></button>
+            <button data-action="write"><span class="menu-symbol gold">✎</span><span><b>Metin yaz</b><small>Yazı, e-posta veya özet</small></span></button>
+            <button data-action="file"><span class="menu-symbol blue">↥</span><span><b>Dosya ekle</b><small>Dosya analizi aracı</small></span><em>Yakında</em></button>
+          </div>
+        </div>
+        <div class="composer-foot">Zoryak AI hata yapabilir. Önemli bilgileri kontrol et.</div>
+      </div>
+    </section>
+
+    <section class="page-view code-view" id="codeView">
+      <div class="code-intro">
+        <div class="code-icon">{ }</div>
+        <div class="welcome-kicker">ZORYAK DEVELOPER MODE</div>
+        <h2>Kodunu birlikte <span>oluşturalım.</span></h2>
+        <p>Uygulama, web sitesi, oyun, otomasyon veya hata ayıklama. Ne inşa ediyoruz?</p>
+        <div class="code-tags"><span>JavaScript</span><span>Python</span><span>HTML / CSS</span><span>Java</span><span>C#</span></div>
+      </div>
+      <div class="code-chat-list" id="codeMessageList"></div>
+      <div class="composer-zone code-composer-zone">
+        <div class="composer">
+          <button class="plus-button" id="codePlus">＋</button>
+          <textarea id="codeInput" rows="1" placeholder="Ne kodlayalım? Örneğin: Python ile dosya düzenleyici yaz..."></textarea>
+          <button class="send-button" id="codeSend">↑</button>
+        </div>
+        <div class="composer-foot">Kodları çalıştırmadan önce incele ve test et.</div>
+      </div>
+    </section>
+
+    <section class="page-view zarvis-view" id="zarvisView">
+      <div class="zarvis-head">
+        <div><div class="eyebrow">ZORYAK AI <span>·</span> REALTIME VOICE INTERFACE</div><h2>ZARVIS <small>VOICE SYSTEM</small></h2></div>
+        <div class="zarvis-time"><b id="voiceClock">--:--</b><span id="voiceDate">--</span></div>
+      </div>
+
+      <div class="zarvis-stage">
+        <div class="zarvis-orb-wrap" id="zarvisOrb" data-state="idle">
+          <div class="hud-ring ring-one"></div>
+          <div class="hud-ring ring-two"></div>
+          <div class="hud-ring ring-three"></div>
+          <div class="orb-glow"></div>
+          <div class="zarvis-orb"><div class="orb-inner"><span>Z</span></div></div>
+          <div class="orb-wave wave-one"></div><div class="orb-wave wave-two"></div>
+          <div class="orb-label">ZARVIS<span>NEURAL CORE</span></div>
+        </div>
+        <div class="zarvis-status" id="zarvisStatus">SİSTEM BEKLEMEDE</div>
+        <p class="zarvis-substatus" id="zarvisSubstatus">Sohbeti başlatmak için mikrofon düğmesine bas.</p>
+        <div class="voice-transcript" id="voiceTranscript">
+          <div class="transcript-placeholder">Konuşma başladığında yazıya dökülenler burada görünecek.</div>
+        </div>
+        <div class="zarvis-controls">
+          <button class="voice-secondary" id="voiceSettings">⚙ Ses tonu</button>
+          <button class="voice-primary" id="voiceStart"><span>◉</span> Sesli sohbeti başlat</button>
+          <button class="voice-stop hidden" id="voiceStop">■ Bitir</button>
+        </div>
+        <div class="voice-footnote">Mikrofon izni yalnızca sesli sohbet sırasında kullanılır.</div>
+      </div>
+    </section>
+
+    <div class="toast hidden" id="toast"></div>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="settingsModal">
+  <section class="modal-card settings-card">
+    <div class="modal-head"><div><div class="eyebrow">KİŞİSELLEŞTİRME</div><h2>Ayarlar</h2></div><button class="modal-close" data-close="settingsModal">×</button></div>
+    <div class="settings-section">
+      <h3>AI bağlantıları</h3>
+      <p>API anahtarları Windows güvenli deposunda şifrelenir.</p>
+      <label for="geminiKey">Gemini API anahtarı</label>
+      <input id="geminiKey" type="password" autocomplete="off" placeholder="Yeni Gemini API anahtarını gir">
+      <a href="#" class="provider-link" data-provider="gemini">Google AI Studio'dan anahtar al ↗</a>
+      <label for="cloudflareAccount">Cloudflare Account ID</label>
+      <input id="cloudflareAccount" autocomplete="off" placeholder="32 karakterlik hesap kimliği">
+      <label for="cloudflareToken">Cloudflare API token</label>
+      <input id="cloudflareToken" type="password" autocomplete="off" placeholder="Workers AI erişimli token">
+      <a href="#" class="provider-link" data-provider="cloudflare">Cloudflare panelini aç ↗</a>
+      <div class="settings-status" id="settingsStatus"></div>
+    </div>
+    <div class="settings-section">
+      <h3>ZARVIS ses profili</h3>
+      <p>Canlı konuşmada kullanılacak ses karakterini seç.</p>
+      <label for="voiceName">Ses tonu</label>
+      <select id="voiceName">
+        <option value="Orus">Orus — tok ve kararlı</option>
+        <option value="Charon">Charon — bilgili ve sakin</option>
+        <option value="Alnilam">Alnilam — net ve ciddi</option>
+        <option value="Algenib">Algenib — hafif pürüzlü</option>
+        <option value="Gacrux">Gacrux — olgun</option>
+        <option value="Achird">Achird — arkadaş canlısı</option>
+        <option value="Fenrir">Fenrir — enerjik</option>
+        <option value="Sulafat">Sulafat — sıcak</option>
+        <option value="Puck">Puck — neşeli</option>
+        <option value="Kore">Kore — güçlü</option>
+        <option value="Zephyr">Zephyr — parlak</option>
+        <option value="Schedar">Schedar — dengeli</option>
+      </select>
+      <div class="voice-preview-note">Varsayılan profil: Orus. Seçtiğin ses bir sonraki ZARVIS oturumunda uygulanır.</div>
+    </div>
+    <div class="modal-actions"><button class="button-quiet" data-close="settingsModal">Kapat</button><button class="button-primary" id="saveSettings">Ayarları kaydet</button></div>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="imageModal">
+  <section class="modal-card image-card">
+    <div class="modal-head"><div><div class="eyebrow">CREATIVE STUDIO</div><h2>Fotoğraf üret</h2></div><button class="modal-close" data-close="imageModal">×</button></div>
+    <p>Nasıl bir görsel oluşturalım?</p>
+    <textarea id="imagePrompt" rows="4" placeholder="Örnek: Gece vakti neon ışıklı fütüristik bir şehir, sinematik..."></textarea>
+    <div class="image-status" id="imageStatus"></div>
+    <div class="modal-actions"><button class="button-quiet" data-close="imageModal">Vazgeç</button><button class="button-primary" id="generateImage">Görsel oluştur</button></div>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="voiceSettingsModal">
+  <section class="modal-card voice-settings-card">
+    <div class="modal-head"><div><div class="eyebrow">ZARVIS AUDIO</div><h2>Ses tonunu seç</h2></div><button class="modal-close" data-close="voiceSettingsModal">×</button></div>
+    <label for="voiceNameQuick">Ses karakteri</label>
+    <select id="voiceNameQuick">
+      <option value="Orus">Orus — tok ve kararlı</option>
+      <option value="Charon">Charon — bilgili ve sakin</option>
+      <option value="Alnilam">Alnilam — net ve ciddi</option>
+      <option value="Algenib">Algenib — hafif pürüzlü</option>
+      <option value="Gacrux">Gacrux — olgun</option>
+      <option value="Achird">Achird — arkadaş canlısı</option>
+      <option value="Fenrir">Fenrir — enerjik</option>
+      <option value="Sulafat">Sulafat — sıcak</option>
+      <option value="Puck">Puck — neşeli</option>
+      <option value="Kore">Kore — güçlü</option>
+      <option value="Zephyr">Zephyr — parlak</option>
+      <option value="Schedar">Schedar — dengeli</option>
+    </select>
+    <p class="voice-preview-note">Seçim kaydedilir ve sonraki sesli sohbet bağlantısında kullanılır.</p>
+    <div class="modal-actions"><button class="button-primary" id="saveVoiceQuick">Kaydet</button></div>
+  </section>
+</div>
+
+<script src="./renderer.js"></script>
+</body>
+</html>

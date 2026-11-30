@@ -1,34 +1,38 @@
-# Zoryak AI — Windows
+# Zoryak AI — Windows Desktop
 
-Bu depo artık mevcut ZoryakAI arayüzünü Windows masaüstü uygulaması olarak paketler.
+Zoryak AI'nin Windows masaüstü uygulaması. Sohbet, kod laboratuvarı, görsel üretimi ve ZARVIS gerçek zamanlı sesli asistanını içerir.
 
 ## Özellikler
-- Windows x64 masaüstü uygulaması ve NSIS kurulum dosyası.
-- Gemini API ile gerçek sohbet.
-- Cloudflare Workers AI / FLUX.1 Schnell ile görsel üretimi ve dosyaya kaydetme.
-- Sohbet ekranı, yeni sohbet ve AI bağlantı ayarları.
-- API anahtarları Electron safeStorage ile Windows hesabında şifreli saklanır.
-- Electron güvenliği: context isolation, sandbox, Node entegrasyonu kapalı ve sınırlı preload köprüsü.
 
-## Kurulum dosyasını indir
-1. GitHub deposunda **Actions** sekmesini aç.
-2. **Build Zoryak AI for Windows** iş akışının son başarılı çalışmasını seç.
-3. **Artifacts** bölümünden **ZoryakAI-Windows-Setup** dosyasını indir.
-4. ZIP dosyasını açıp `ZoryakAI-Setup-1.0.0.exe` kurulumunu çalıştır.
+- ChatGPT tarzı sohbet ana menüsü, sohbet geçmişi ve yeni sohbet.
+- Kod laboratuvarı: Gemini ile programlama yardımı ve kod üretimi.
+- `+` araç menüsü: fotoğraf üretimi, kod modu, metin yazma; video ve dosya seçenekleri arayüzde yer alır.
+- ZARVIS: çift yönlü gerçek zamanlı mikrofon/ses sohbeti, konuşma metni ve ses duyulduğunda tepki veren HUD çekirdeği.
+- ZARVIS'in 12 seçilebilir Gemini Live ses profili; varsayılan Orus.
+- Sol panelde canlı saat, gün, ay ve yıl.
+- Açık/koyu tema ve yerel sohbet geçmişi.
+- Gemini, Cloudflare ve Gemini Live bağlantıları.
+- API anahtarları Electron safeStorage ile Windows'ta şifreli saklanır.
+- Renderer tarafında Node erişimi kapalı, context isolation ve sandbox açık.
 
-## AI servislerini bağla
-- Gemini API anahtarı: https://aistudio.google.com/app/apikey
-- Cloudflare paneli: https://dash.cloudflare.com/
+## AI sağlayıcıları
 
-Uygulamayı açınca **Ayarlar** bölümüne Gemini API anahtarını, Cloudflare Account ID ve Workers AI erişimli API tokenını gir.
+- Yazılı sohbet ve kod: Google Gemini API, `gemini-3.5-flash-lite`.
+- ZARVIS gerçek zamanlı ses: Gemini Live API, `gemini-3.1-flash-live-preview`.
+- Fotoğraf: Cloudflare Workers AI, `@cf/black-forest-labs/flux-1-schnell`.
 
-Gemini modeli: `gemini-3.5-flash-lite`.
-Görsel modeli: `@cf/black-forest-labs/flux-1-schnell`.
+Gemini API anahtarı: https://aistudio.google.com/app/apikey
+Cloudflare Account ID ve Workers AI API tokenı: https://dash.cloudflare.com/
 
-Sağlayıcıların ücretsiz katmanları kota ve model erişimine tabidir; sınırsız değildir. Gemini ücretsiz katmanında gönderilen içerikler Google tarafından ürünlerini geliştirmek için kullanılabilir. Hassas veri göndermeden önce güncel sağlayıcı koşullarını incele.
+Uygulamayı açınca **Ayarlar** bölümüne anahtarları gir. ZARVIS ilk açılışında mikrofon izni ister. Ses profili seçimi bir sonraki ses oturumunda uygulanır.
+
+Google Gemini ücretsiz katmanında Live API kullanımı ücretsiz kota kapsamında sunulabilir; limitler ve model erişimi hesaba göre değişebilir. Ücretsiz katmandaki içerikler Google tarafından ürün geliştirme için kullanılabilir. Hassas veri göndermeden önce güncel koşulları incele. Cloudflare ücretsiz kullanım kotası da hesap ve model şartlarına bağlıdır.
+
+Video üretim düğmesi arayüzde bulunur ancak bu sürümde video sağlayıcısı bağlanmadığı için henüz üretim yapmaz.
 
 ## Geliştirme
-Node.js 24 ve npm:
+
+Node.js 24 ve npm gerekir:
 
 ```powershell
 npm install
@@ -37,4 +41,8 @@ npm test
 npm run dist:win
 ```
 
-Windows kurulum çıktısı `release/` klasörüne yazılır. GitHub Actions her ilgili değişiklikte otomatik Windows derlemesi üretir.
+Windows x64 kurulum dosyası `release/ZoryakAI-Setup-1.1.0.exe` konumuna çıkar.
+
+## GitHub Actions
+
+`main` dalına ilgili kaynak kodu gönderildiğinde **Build Zoryak AI for Windows** iş akışı otomatik çalışır. **Actions → Build Zoryak AI for Windows → Artifacts → ZoryakAI-Windows-Setup** bölümünden kurulum ZIP'ini indir.
