@@ -18,11 +18,14 @@ fixed('Cadılar Bayramı',10,31,'eglence','🎃'),fixed('Atatürk’ü Anma Gün
 fixed('Öğretmenler Günü',11,24,'resmi','📚'),fixed('Dünya AIDS Günü',12,1,'eglence','🎗'),
 fixed('Noel',12,25,'eglence','🎄'),fixed('Yılbaşı Gecesi',12,31,'eglence','✨')
 ];
-const easter=(y)=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(y,month-1,day)};
+const religious2027=[
+['Miraç Kandili','2027-01-04'],['Berat Kandili','2027-01-22'],['Ramazan Başlangıcı','2027-02-08'],['Kadir Gecesi','2027-03-05'],['Ramazan Bayramı Arifesi','2027-03-08'],['Ramazan Bayramı 1. Gün','2027-03-09'],['Ramazan Bayramı 2. Gün','2027-03-10'],['Ramazan Bayramı 3. Gün','2027-03-11'],['Kurban Bayramı Arifesi','2027-05-15'],['Kurban Bayramı 1. Gün','2027-05-16'],['Kurban Bayramı 2. Gün','2027-05-17'],['Kurban Bayramı 3. Gün','2027-05-18'],['Kurban Bayramı 4. Gün','2027-05-19'],['Hicri Yılbaşı','2027-06-06'],['Aşure Günü','2027-06-15'],['Mevlid Kandili','2027-08-13'],['Üç Ayların Başlangıcı','2027-11-29'],['Regaib Kandili','2027-12-02'],['Miraç Kandili','2027-12-24']
+].map(([name,date])=>({id:'dini-'+date+'-'+name.toLowerCase().replace(/[^a-z0-9]/g,''),name,personalDate:date,category:'dini',icon:'☾',yearly:false,note:'2027 dinî günler takvimi'}));
+\nconst easter=(y)=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(y,month-1,day)};
 function nthWeekday(y,m,weekday,n){const d=new Date(y,m,1);return new Date(y,m,1+((weekday-d.getDay()+7)%7)+(n-1)*7)}
-function dateFor(ev,y){if(ev.personalDate){const d=new Date(ev.personalDate+'T00:00:00');return d}if(ev.yearly===false&&ev.id==='anneler günü')return nthWeekday(y,4,0,2);if(ev.yearly===false&&ev.id==='babalar günü')return nthWeekday(y,5,0,3);return new Date(y,ev.month-1,ev.day)}
+function dateFor(ev,y){if(ev.personalDate){const d=new Date(ev.personalDate+'T00:00:00');return d}if(ev.yearly===false&&ev.id==='annelergünü')return nthWeekday(y,4,0,2);if(ev.yearly===false&&ev.id==='babalargünü')return nthWeekday(y,5,0,3);return new Date(y,ev.month-1,ev.day)}
 function upcoming(ev){const t=today(),y=t.getFullYear();let d=dateFor(ev,y);if(d<t)d=dateFor(ev,y+1);return d}
-function allEvents(){let custom=[];try{custom=JSON.parse(localStorage.getItem('gunsayar.custom')||'[]')}catch{}return [...events,...custom]}
+function allEvents(){let custom=[];try{custom=JSON.parse(localStorage.getItem('gunsayar.custom')||'[]')}catch{}return [...events,...religious2027,...custom]}
 function parts(target){let ms=Math.max(0,target.getTime()-Date.now());let sec=Math.floor(ms/1000);return {days:Math.floor(sec/86400),hours:Math.floor(sec%86400/3600),minutes:Math.floor(sec%3600/60),seconds:sec%60}}
 function pad(n){return String(n).padStart(2,'0')}
 function fmt(d){return new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric'}).format(d)}

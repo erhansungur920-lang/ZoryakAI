@@ -14,7 +14,7 @@ Türkiye odaklı özel gün ve geri sayım uygulaması. Web/PWA olarak çalış�
 Bu klasörü bir statik web sunucusunda yayınla (GitHub Pages desteklenir). PWA kurulumu ve çevrimdışı önbellek HTTPS veya localhost gerektirir.
 
 ## Tarih doğruluğu
-Miladi sabit günler yıllık hesaplanır. Anneler ve Babalar Günü hareketli pazar günleri olarak hesaplanır. Dini bayramlar her yıl değiştiği için resmî takvim doğrulaması gerekir; bu ilk sürümde dini bayram tarihleri sabitlenmemiştir. Resmî tatil/yarım gün statüsü ayrıca yayımlanan kararlara göre kontrol edilmelidir.
+Miladi sabit günler yıllık hesaplanır. Anneler ve Babalar Günü hareketli pazar günleri olarak hesaplanır. 2027 yılı için Ramazan/Kurban bayramları, arefeler, kandiller, Ramazan başlangıcı, Hicrî yılbaşı ve Aşure tarihleri eklenmiştir. Tarihler Diyanet takvimini aktaran kaynaklarla çapraz kontrol edilmiştir; sonraki yıllar için her yıl güncel resmî takvimle yenilenmelidir. Resmî tatil/yarım gün statüsü ayrıca yayımlanan kararlara göre kontrol edilmelidir.
 
 ## Android ve Windows
 Arayüz PWA tabanlıdır. Android paketi için Capacitor Android projesi, Windows masaüstü paketi için Electron sarmalayıcısı eklenebilir. Bu commit web/PWA sürümünü sağlar; APK ve EXE henüz derlenmiş değildir.
